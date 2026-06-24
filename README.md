@@ -8,7 +8,7 @@ Herramienta de estimación de proyectos con Gantt interactivo.
 
 - Node.js 20+
 - Proyecto en [Supabase](https://supabase.com) con esquema y RLS configurados
-- Proveedor Google habilitado en Supabase Auth
+- Email/password habilitado en Supabase Auth
 
 ## Configuración local
 
@@ -24,7 +24,7 @@ VITE_SUPABASE_URL=https://tu-proyecto.supabase.co
 VITE_SUPABASE_ANON_KEY=tu-anon-key
 ```
 
-En Supabase → **Authentication → URL Configuration**, añade la URL de desarrollo en **Redirect URLs** (por ejemplo `http://localhost:5173`).
+En Supabase → **Authentication → Providers**, activa **Email** y desactiva la confirmación por correo si quieres acceso inmediato sin verificar email.
 
 ## Scripts
 
@@ -41,7 +41,7 @@ El esquema inicial está en `supabase/schema.sql`. Ejecútalo en el SQL Editor d
 
 ## Autenticación
 
-La app usa **Google OAuth** vía Supabase Auth. No hay registro manual con email/password.
+La app usa **email y contraseña** vía Supabase Auth. Un solo formulario: si el usuario existe inicia sesión; si no, se crea la cuenta automáticamente.
 
 ## Estructura principal
 
