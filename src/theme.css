@@ -1,0 +1,10 @@
+@theme {
+  --color-base: #1a1f2e; /* app background, sunken surfaces, dark text on bright bars */
+  --color-panel: #222840; /* sidebar, panels, cards, control tracks */
+  --color-accent: #ff3d3d; /* primary actions, focus, links, today-line, dependency arrows */
+  --color-accent-hover: #e63535;
+  --color-ink: #e0e0e0; /* primary readable text on dark surfaces */
+  --color-ink-muted: #a0a8b8; /* secondary/hint text */
+  --color-danger: #b91c1c; /* conflict warning icon */
+  --color-veil: #ffffff08; /* hairline overlay tint (weekend columns, alt row) */
+}

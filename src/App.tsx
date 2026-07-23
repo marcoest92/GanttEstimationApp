@@ -73,7 +73,7 @@ function AppContent() {
 
   if (!project.isConfigured) {
     return (
-      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-[#1a1f2e] px-6 text-center text-[#e0e0e0]">
+      <div className="flex min-h-screen flex-col items-center justify-center gap-3 bg-base px-6 text-center text-ink">
         <p className="font-heading text-3xl uppercase text-white">Supabase</p>
         <p className="max-w-md text-sm">{project.error ?? 'Create .env.local with VITE_SUPABASE_URL and VITE_SUPABASE_ANON_KEY, then restart the dev server.'}</p>
       </div>
@@ -81,7 +81,7 @@ function AppContent() {
   }
 
   return (
-    <div className="flex h-full min-h-0 flex-col bg-[#1a1f2e]">
+    <div className="flex h-full min-h-0 flex-col bg-base">
       <ConflictToast message={conflictToast} />
       <TopBar
         projectId={project.selectedProjectId}

@@ -1,4 +1,5 @@
 @import 'tailwindcss';
+@import './theme.css';
 
 @layer base {
   html,
@@ -8,7 +9,7 @@
   }
   body {
     margin: 0;
-    background: #1a1f2e;
+    background: var(--color-base);
     color: #ffffff;
     font-family: Inter, system-ui, sans-serif;
     -webkit-font-smoothing: antialiased;

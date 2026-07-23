@@ -76,8 +76,8 @@ export function Sidebar({
   }, [newResourceDraft, onCreateResource])
 
   return (
-    <aside className="flex shrink-0 flex-col border-r border-white/10 bg-[#222840]" style={{ width: 280 }}>
-      <div className="sticky left-0 top-0 z-10 border-b border-white/10 bg-[#222840] p-3">
+    <aside className="flex shrink-0 flex-col border-r border-white/10 bg-panel" style={{ width: 280 }}>
+      <div className="sticky left-0 top-0 z-10 border-b border-white/10 bg-panel p-3">
         <div className="flex items-end gap-2">
           <div className="min-w-0 flex-1">
             <ProjectSelector projects={projects} value={projectId} onChange={onProjectChange} />
@@ -87,7 +87,7 @@ export function Sidebar({
             onClick={onAddProject}
             aria-label="New project"
             title="New project"
-            className="mb-px shrink-0 rounded-md border border-white/15 bg-[#1a1f2e] px-2 py-2 text-base leading-none text-[#e0e0e0] hover:bg-white/10 hover:text-white"
+            className="mb-px shrink-0 rounded-md border border-white/15 bg-base px-2 py-2 text-base leading-none text-ink hover:bg-white/10 hover:text-white"
           >
             +
           </button>
@@ -122,7 +122,7 @@ export function Sidebar({
                 key={`add-sub-${row.task.id}-${index}`}
                 type="button"
                 onClick={() => onAddSubtask(row.task.id)}
-                className="flex w-full items-center border-b border-white/5 px-3 text-left text-sm text-[#e0e0e0] hover:bg-white/5 hover:text-white"
+                className="flex w-full items-center border-b border-white/5 px-3 text-left text-sm text-ink hover:bg-white/5 hover:text-white"
                 style={{ height: ROW_HEIGHT }}
               >
                 + Add subtask
@@ -138,8 +138,8 @@ export function Sidebar({
                 className="flex w-full items-center justify-between border-b border-white/10 px-3 text-left hover:bg-white/[0.04]"
                 style={{ height: ROW_HEIGHT }}
               >
-                <span className="text-xs font-medium uppercase tracking-wide text-[#e0e0e0]/80">RESOURCES</span>
-                <span className="text-[#e0e0e0]/80" aria-hidden>
+                <span className="text-xs font-medium uppercase tracking-wide text-ink/80">RESOURCES</span>
+                <span className="text-ink/80" aria-hidden>
                   {resourcesExpanded ? '▾' : '▸'}
                 </span>
               </button>
@@ -157,7 +157,7 @@ export function Sidebar({
                   type="button"
                   aria-label={`Delete ${row.resource.name}`}
                   title="Delete resource"
-                  className="shrink-0 rounded p-1 text-[#e0e0e0]/50 opacity-0 transition hover:bg-red-500/20 hover:text-red-300 group-hover:opacity-100"
+                  className="shrink-0 rounded p-1 text-ink/50 opacity-0 transition hover:bg-red-500/20 hover:text-red-300 group-hover:opacity-100"
                   onClick={(e) => {
                     e.stopPropagation()
                     void onDeleteResource(row.resource.id)
@@ -186,7 +186,7 @@ export function Sidebar({
                     }
                   }}
                   placeholder="New resource..."
-                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-[#e0e0e0]/45"
+                  className="w-full bg-transparent text-sm text-white outline-none placeholder:text-ink/45"
                   aria-label="New resource name"
                 />
               </div>
@@ -198,7 +198,7 @@ export function Sidebar({
               type="button"
               onClick={onAddTask}
               disabled={!projectId}
-              className="flex w-full items-center gap-2 border-b border-white/10 px-2 text-left text-sm text-[#e0e0e0] hover:bg-white/[0.04] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
+              className="flex w-full items-center gap-2 border-b border-white/10 px-2 text-left text-sm text-ink hover:bg-white/[0.04] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
               style={{ height: ROW_HEIGHT }}
             >
               <span className="w-5 shrink-0 text-center text-base leading-none">+</span>

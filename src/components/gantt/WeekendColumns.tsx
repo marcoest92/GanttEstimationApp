@@ -26,7 +26,7 @@ export function WeekendColumns({ viewStart, viewEnd, innerWidth, headerHeight, b
             y={headerHeight}
             width={w}
             height={bodyHeight}
-            fill="#ffffff08"
+            fill="var(--color-veil)"
           />
         )
       })}

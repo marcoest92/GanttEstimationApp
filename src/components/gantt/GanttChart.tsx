@@ -139,7 +139,7 @@ export function GanttChart({
       >
         <defs>
           <marker id={`arrow-${markerUid}`} markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
-            <path d="M0,0 L8,4 L0,8 Z" fill="#ff3d3d" />
+            <path d="M0,0 L8,4 L0,8 Z" fill="var(--color-accent)" />
           </marker>
         </defs>
         <WeekendColumns
@@ -149,7 +149,7 @@ export function GanttChart({
           headerHeight={0}
           bodyHeight={svgHeight}
         />
-        <line x1={todayX} x2={todayX} y1={0} y2={svgHeight} stroke="#ff3d3d" strokeWidth={2} />
+        <line x1={todayX} x2={todayX} y1={0} y2={svgHeight} stroke="var(--color-accent)" strokeWidth={2} />
         {rows.map((row, i) => {
           if (row.type === 'task') {
             return (

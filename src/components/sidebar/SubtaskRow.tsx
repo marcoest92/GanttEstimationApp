@@ -25,7 +25,7 @@ export function SubtaskRow({ subtask, task: _task, resources, onClick }: Props) 
       style={{ height: ROW_HEIGHT }}
     >
       <span className="text-sm text-white">{subtask.name}</span>
-      <span className="text-[10px] leading-tight text-[#e0e0e0]/70">{names || 'Unassigned'}</span>
+      <span className="text-[10px] leading-tight text-ink/70">{names || 'Unassigned'}</span>
       <span className="sr-only">{wd} working days</span>
     </button>
   )

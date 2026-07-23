@@ -41,7 +41,7 @@ export function DependencyArrows({ rows, edges, barRects, markerId }: Props) {
         <path
           key={p.key}
           d={p.d}
-          stroke="#ff3d3d"
+          stroke="var(--color-accent)"
           strokeWidth={2}
           fill="none"
           markerEnd={`url(#${markerId})`}

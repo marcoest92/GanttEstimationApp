@@ -49,17 +49,17 @@ export function TaskHeaderRow({ task, onToggleCollapse, onRenameTask }: Props) {
       <button
         type="button"
         aria-label={task.collapsed ? 'Expand' : 'Collapse'}
-        className="text-[#e0e0e0] hover:text-white"
+        className="text-ink hover:text-white"
         onClick={() => onToggleCollapse(!task.collapsed)}
       >
         {task.collapsed ? '▸' : '▾'}
       </button>
-      <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: task.color || '#ff3d3d' }} />
+      <span className="h-3 w-3 shrink-0 rounded-full" style={{ backgroundColor: task.color || 'var(--color-accent)' }} />
       {editing ? (
         <input
           ref={inputRef}
           type="text"
-          className="min-w-0 flex-1 rounded border border-white/20 bg-[#1a1f2e] px-1.5 py-0.5 text-sm font-medium text-white outline-none focus:border-[#ff3d3d]"
+          className="min-w-0 flex-1 rounded border border-white/20 bg-base px-1.5 py-0.5 text-sm font-medium text-white outline-none focus:border-accent"
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={() => void commit()}
@@ -75,7 +75,7 @@ export function TaskHeaderRow({ task, onToggleCollapse, onRenameTask }: Props) {
         <button
           type="button"
           title="Click to rename task"
-          className="min-w-0 flex-1 truncate text-left text-sm font-medium text-white hover:text-[#e0e0e0]"
+          className="min-w-0 flex-1 truncate text-left text-sm font-medium text-white hover:text-ink"
           onClick={() => {
             setDraft(task.name)
             setEditing(true)
@@ -84,7 +84,7 @@ export function TaskHeaderRow({ task, onToggleCollapse, onRenameTask }: Props) {
           {task.name}
         </button>
       )}
-      <span className="shrink-0 truncate text-[10px] text-[#e0e0e0]/60">{totalWd} working days</span>
+      <span className="shrink-0 truncate text-[10px] text-ink/60">{totalWd} working days</span>
     </div>
   )
 }

@@ -8,10 +8,10 @@ type Props = {
 
 export function ProjectSelector({ projects, value, onChange }: Props) {
   return (
-    <label className="mb-0 block text-xs font-medium uppercase tracking-wide text-[#e0e0e0]/80">
+    <label className="mb-0 block text-xs font-medium uppercase tracking-wide text-ink/80">
       Project
       <select
-        className="mt-1 w-full rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-sm text-white outline-none focus:border-[#ff3d3d]"
+        className="mt-1 w-full rounded-md border border-white/10 bg-base px-2 py-2 text-sm text-white outline-none focus:border-accent"
         value={value ?? ''}
         onChange={(e) => onChange(e.target.value)}
       >

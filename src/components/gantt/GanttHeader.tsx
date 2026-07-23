@@ -13,7 +13,7 @@ export function GanttHeader({ scale, viewStart, viewEnd, innerWidth }: Props) {
   const cols = headerColumns(scale, viewStart, viewEnd)
   return (
     <div
-      className="flex shrink-0 border-b border-white/10 bg-[#1a1f2e] text-[11px] text-[#e0e0e0]"
+      className="flex shrink-0 border-b border-white/10 bg-base text-[11px] text-ink"
       style={{ height: GANTT_HEADER_HEIGHT, width: innerWidth }}
     >
       {cols.map((c, i) => {

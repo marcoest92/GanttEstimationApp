@@ -40,12 +40,12 @@ export function Login() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col items-center justify-center bg-[#1a1f2e] px-6">
+    <div className="flex min-h-screen flex-col items-center justify-center bg-base px-6">
       <div className="w-full max-w-sm">
         <h1 className="font-heading mb-2 text-center text-4xl uppercase tracking-wide text-white">
           Estimaciones
         </h1>
-        <p className="mb-8 text-center text-sm text-[#a0a8b8]">
+        <p className="mb-8 text-center text-sm text-ink-muted">
           {mode === 'signin'
             ? 'Ingresa con tu correo. Si no tienes cuenta, se creará automáticamente.'
             : 'Ingresa tu correo y te enviaremos un link para restablecer tu contraseña.'}
@@ -54,19 +54,19 @@ export function Login() {
         {mode === 'signin' ? (
           <form onSubmit={(e) => void onSubmit(e)} className="flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium uppercase tracking-wide text-[#a0a8b8]">Correo</span>
+              <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">Correo</span>
               <input
                 type="email"
                 autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="rounded border border-white/10 bg-[#222840] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ff3d3d]"
+                className="rounded border border-white/10 bg-panel px-3 py-2.5 text-sm text-white outline-none transition focus:border-accent"
               />
             </label>
 
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium uppercase tracking-wide text-[#a0a8b8]">Contraseña</span>
+              <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">Contraseña</span>
               <input
                 type="password"
                 autoComplete="current-password"
@@ -74,7 +74,7 @@ export function Login() {
                 minLength={6}
                 value={password}
                 onChange={(e) => setPassword(e.target.value)}
-                className="rounded border border-white/10 bg-[#222840] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ff3d3d]"
+                className="rounded border border-white/10 bg-panel px-3 py-2.5 text-sm text-white outline-none transition focus:border-accent"
               />
             </label>
 
@@ -87,7 +87,7 @@ export function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 rounded bg-[#ff3d3d] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#e63535] disabled:opacity-60"
+              className="mt-2 rounded bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover disabled:opacity-60"
             >
               {submitting ? 'Ingresando…' : 'Continuar'}
             </button>
@@ -95,7 +95,7 @@ export function Login() {
             <button
               type="button"
               onClick={() => switchMode('forgot')}
-              className="text-center text-xs text-[#a0a8b8] underline-offset-2 hover:text-white hover:underline"
+              className="text-center text-xs text-ink-muted underline-offset-2 hover:text-white hover:underline"
             >
               ¿Olvidaste tu contraseña?
             </button>
@@ -103,14 +103,14 @@ export function Login() {
         ) : (
           <form onSubmit={(e) => void onSubmitForgot(e)} className="flex flex-col gap-4">
             <label className="flex flex-col gap-1.5">
-              <span className="text-xs font-medium uppercase tracking-wide text-[#a0a8b8]">Correo</span>
+              <span className="text-xs font-medium uppercase tracking-wide text-ink-muted">Correo</span>
               <input
                 type="email"
                 autoComplete="email"
                 required
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
-                className="rounded border border-white/10 bg-[#222840] px-3 py-2.5 text-sm text-white outline-none transition focus:border-[#ff3d3d]"
+                className="rounded border border-white/10 bg-panel px-3 py-2.5 text-sm text-white outline-none transition focus:border-accent"
               />
             </label>
 
@@ -129,7 +129,7 @@ export function Login() {
             <button
               type="submit"
               disabled={submitting}
-              className="mt-2 rounded bg-[#ff3d3d] px-4 py-2.5 text-sm font-medium text-white transition hover:bg-[#e63535] disabled:opacity-60"
+              className="mt-2 rounded bg-accent px-4 py-2.5 text-sm font-medium text-white transition hover:bg-accent-hover disabled:opacity-60"
             >
               {submitting ? 'Enviando…' : 'Enviar link de recuperación'}
             </button>
@@ -137,7 +137,7 @@ export function Login() {
             <button
               type="button"
               onClick={() => switchMode('signin')}
-              className="text-center text-xs text-[#a0a8b8] underline-offset-2 hover:text-white hover:underline"
+              className="text-center text-xs text-ink-muted underline-offset-2 hover:text-white hover:underline"
             >
               Volver a iniciar sesión
             </button>

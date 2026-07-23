@@ -155,18 +155,18 @@ export function EditSubtaskPanel({
   }
 
   return (
-    <aside className="fixed inset-y-0 right-0 z-40 flex w-full max-w-md flex-col border-l border-white/10 bg-[#222840] shadow-2xl">
+    <aside className="fixed inset-y-0 right-0 z-40 flex w-full max-w-md flex-col border-l border-white/10 bg-panel shadow-2xl">
       <div className="flex items-center justify-between border-b border-white/10 px-4 py-3">
         <h2 className="font-heading text-2xl uppercase tracking-wide text-white">Edit subtask</h2>
-        <button type="button" className="text-[#e0e0e0] hover:text-white" onClick={handleClose} aria-label="Close">
+        <button type="button" className="text-ink hover:text-white" onClick={handleClose} aria-label="Close">
           ✕
         </button>
       </div>
       <div className="flex-1 space-y-4 overflow-y-auto px-4 py-4 text-sm">
-        <label className="block text-[#e0e0e0]">
+        <label className="block text-ink">
           Name
           <input
-            className="mt-1 w-full rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-white outline-none focus:border-[#ff3d3d]"
+            className="mt-1 w-full rounded-md border border-white/10 bg-base px-2 py-2 text-white outline-none focus:border-accent"
             value={name}
             onChange={(e) => setName(e.target.value)}
             onBlur={() => void persist()}
@@ -179,11 +179,11 @@ export function EditSubtaskPanel({
           />
         </label>
         <div className="grid grid-cols-2 gap-3">
-          <label className="block text-[#e0e0e0]">
+          <label className="block text-ink">
             Start
             <input
               type="date"
-              className="mt-1 w-full rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-white"
+              className="mt-1 w-full rounded-md border border-white/10 bg-base px-2 py-2 text-white"
               value={start}
               onChange={(e) => {
                 setStart(e.target.value)
@@ -191,11 +191,11 @@ export function EditSubtaskPanel({
               onBlur={() => void persist()}
             />
           </label>
-          <label className="block text-[#e0e0e0]">
+          <label className="block text-ink">
             End
             <input
               type="date"
-              className="mt-1 w-full rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-white"
+              className="mt-1 w-full rounded-md border border-white/10 bg-base px-2 py-2 text-white"
               value={end}
               onChange={(e) => {
                 const v = e.target.value
@@ -210,19 +210,19 @@ export function EditSubtaskPanel({
               onBlur={() => void persist()}
             />
             {workingDaysHint ? (
-              <p className="mt-1 text-xs text-[#e0e0e0]/80">{workingDaysHint}</p>
+              <p className="mt-1 text-xs text-ink/80">{workingDaysHint}</p>
             ) : null}
           </label>
         </div>
 
         <div className="flex flex-wrap items-end gap-2">
-          <label className="text-[#e0e0e0]">
+          <label className="text-ink">
             Duration
             <div className="mt-1 flex gap-2">
               <input
                 type="number"
                 min={1}
-                className="w-24 rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-white"
+                className="w-24 rounded-md border border-white/10 bg-base px-2 py-2 text-white"
                 value={durValue}
                 onChange={(e) => {
                   const raw = Number(e.target.value)
@@ -243,7 +243,7 @@ export function EditSubtaskPanel({
                 }}
               />
               <select
-                className="rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-white"
+                className="rounded-md border border-white/10 bg-base px-2 py-2 text-white"
                 value={durUnit}
                 onChange={(e) => setDurUnit(e.target.value as 'day' | 'week' | 'month')}
                 onFocus={() => {
@@ -261,13 +261,13 @@ export function EditSubtaskPanel({
           </label>
         </div>
 
-        <label className="block text-[#e0e0e0]">
+        <label className="block text-ink">
           Progress ({progress}%)
           <input
             type="range"
             min={0}
             max={100}
-            className="mt-2 w-full accent-[#ff3d3d]"
+            className="mt-2 w-full accent-accent"
             value={progress}
             onChange={(e) => setProgress(Number(e.target.value))}
             onMouseUp={() => void persist()}
@@ -276,7 +276,7 @@ export function EditSubtaskPanel({
         </label>
 
         <div>
-          <div className="mb-2 text-[#e0e0e0]">Color</div>
+          <div className="mb-2 text-ink">Color</div>
           <div className="flex gap-2">
             {COLOR_SWATCHES.map((c) => (
               <button
@@ -296,13 +296,13 @@ export function EditSubtaskPanel({
         </div>
 
         <div>
-          <div className="mb-2 text-[#e0e0e0]">Depends on</div>
-          <div className="max-h-40 space-y-2 overflow-y-auto rounded-md border border-white/10 bg-[#1a1f2e] p-2">
+          <div className="mb-2 text-ink">Depends on</div>
+          <div className="max-h-40 space-y-2 overflow-y-auto rounded-md border border-white/10 bg-base p-2">
             {peerSubtasks.length === 0 ? (
-              <p className="text-xs text-[#e0e0e0]/60">No other subtasks in this task.</p>
+              <p className="text-xs text-ink/60">No other subtasks in this task.</p>
             ) : (
               peerSubtasks.map((s) => (
-                <label key={s.id} className="flex items-center gap-2 text-[#e0e0e0]">
+                <label key={s.id} className="flex items-center gap-2 text-ink">
                   <input
                     type="checkbox"
                     checked={dependsOn.includes(s.id)}
@@ -317,7 +317,7 @@ export function EditSubtaskPanel({
         </div>
 
         <div>
-          <div className="mb-2 text-[#e0e0e0]">Assigned to</div>
+          <div className="mb-2 text-ink">Assigned to</div>
           <div className="mb-2 flex flex-wrap gap-2">
             {subtask.resource_ids.map((rid) => {
               const r = resources.find((x) => x.id === rid)
@@ -329,7 +329,7 @@ export function EditSubtaskPanel({
                   {r?.name ?? rid}
                   <button
                     type="button"
-                    className="text-[#ff3d3d]"
+                    className="text-accent"
                     onClick={() => void onRemoveResourceFromSubtask(subtask.id, rid)}
                   >
                     ×
@@ -339,7 +339,7 @@ export function EditSubtaskPanel({
             })}
           </div>
           <select
-            className="mb-2 w-full rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-white"
+            className="mb-2 w-full rounded-md border border-white/10 bg-base px-2 py-2 text-white"
             defaultValue=""
             onChange={async (e) => {
               const id = e.target.value
@@ -363,13 +363,13 @@ export function EditSubtaskPanel({
           <div className="flex gap-2">
             <input
               placeholder="New resource name"
-              className="min-w-0 flex-1 rounded-md border border-white/10 bg-[#1a1f2e] px-2 py-2 text-white"
+              className="min-w-0 flex-1 rounded-md border border-white/10 bg-base px-2 py-2 text-white"
               value={newResourceName}
               onChange={(e) => setNewResourceName(e.target.value)}
             />
             <button
               type="button"
-              className="shrink-0 rounded-md border border-white/20 px-3 py-2 text-[#e0e0e0] hover:bg-white/10"
+              className="shrink-0 rounded-md border border-white/20 px-3 py-2 text-ink hover:bg-white/10"
               onClick={async () => {
                 const n = newResourceName.trim()
                 if (!n) return
