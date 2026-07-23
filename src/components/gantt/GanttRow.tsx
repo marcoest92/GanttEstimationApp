@@ -47,7 +47,7 @@ export function GanttRow({
   const w = Math.max(6, x1 - x0)
   const color = row.subtask.color || row.task.color || '#ff3d3d'
   const rx = 6
-  const barH = 28
+  const barH = 32
   const barY = y + (ROW_HEIGHT - barH) / 2
 
   return (
@@ -67,11 +67,11 @@ export function GanttRow({
           onSelectSubtask(row.subtask.id)
         }}
       />
-      <text x={x0 + 8} y={barY + 18} fill="#1a1f2e" fontSize="12" fontWeight="600" pointerEvents="none">
+      <text x={x0 + 8} y={barY + 15} fill="#1a1f2e" fontSize="11" fontWeight="600" pointerEvents="none">
         {row.subtask.name.length > 24 ? `${row.subtask.name.slice(0, 22)}…` : row.subtask.name}
       </text>
       {resourcesLabel ? (
-        <text x={x0 + 8} y={barY + 30} fill="#1a1f2e" fontSize="9" opacity={0.85} pointerEvents="none">
+        <text x={x0 + 8} y={barY + 27} fill="#1a1f2e" fontSize="9" opacity={0.9} pointerEvents="none">
           {resourcesLabel.length > 36 ? `${resourcesLabel.slice(0, 34)}…` : resourcesLabel}
         </text>
       ) : null}
