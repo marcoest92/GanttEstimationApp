@@ -1,9 +1,10 @@
 import type { ReactNode } from 'react'
 import { useAuth } from '../context/AuthContext'
 import { Login } from '../pages/Login'
+import { ResetPassword } from '../pages/ResetPassword'
 
 export function AuthGuard({ children }: { children: ReactNode }) {
-  const { session, loading } = useAuth()
+  const { session, loading, passwordRecovery } = useAuth()
 
   if (loading) {
     return (
@@ -11,6 +12,10 @@ export function AuthGuard({ children }: { children: ReactNode }) {
         Loading…
       </div>
     )
+  }
+
+  if (passwordRecovery) {
+    return <ResetPassword />
   }
 
   if (!session) {
