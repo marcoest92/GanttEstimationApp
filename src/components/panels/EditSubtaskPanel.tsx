@@ -9,7 +9,6 @@ type Props = {
   resources: Resource[]
   onClose: () => void
   onSaveSubtask: (patch: Partial<Subtask> & { id: string }) => Promise<void> | void
-  onTaskColor: (taskId: string, color: string) => Promise<void> | void
   onDelete: (id: string) => Promise<void> | void
   onAddResource: (name: string) => Promise<Resource | null>
   onAddResourceToSubtask: (
@@ -36,7 +35,6 @@ export function EditSubtaskPanel({
   resources,
   onClose,
   onSaveSubtask,
-  onTaskColor,
   onDelete,
   onAddResource,
   onAddResourceToSubtask,
@@ -278,7 +276,7 @@ export function EditSubtaskPanel({
         </label>
 
         <div>
-          <div className="mb-2 text-[#e0e0e0]">Task color</div>
+          <div className="mb-2 text-[#e0e0e0]">Color</div>
           <div className="flex gap-2">
             {COLOR_SWATCHES.map((c) => (
               <button
@@ -286,12 +284,12 @@ export function EditSubtaskPanel({
                 type="button"
                 title={c.label}
                 className={`h-8 w-8 rounded-full border-2 ${
-                  (task.color || '#ff3d3d').toLowerCase() === c.value.toLowerCase()
+                  (subtask.color || task.color || '#ff3d3d').toLowerCase() === c.value.toLowerCase()
                     ? 'border-white'
                     : 'border-transparent hover:border-white/40'
                 }`}
                 style={{ backgroundColor: c.value }}
-                onClick={() => void onTaskColor(task.id, c.value)}
+                onClick={() => void onSaveSubtask({ id: subtask.id, color: c.value })}
               />
             ))}
           </div>

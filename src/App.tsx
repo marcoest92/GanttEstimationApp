@@ -139,7 +139,6 @@ function AppContent() {
             resources={project.resources}
             onClose={() => setEditSubtaskId(null)}
             onSaveSubtask={project.updateSubtask}
-            onTaskColor={project.updateTaskColor}
             onDelete={async (id) => {
               await project.deleteSubtask(id)
               setEditSubtaskId(null)

@@ -45,7 +45,7 @@ export function GanttRow({
   const x0 = timelineToX(startOfDayLocal(start), viewStart, viewEnd, innerWidth)
   const x1 = timelineToX(addCalendarDays(startOfDayLocal(end), 1), viewStart, viewEnd, innerWidth)
   const w = Math.max(6, x1 - x0)
-  const color = row.task.color || '#ff3d3d'
+  const color = row.subtask.color || row.task.color || '#ff3d3d'
   const rx = 6
   const barH = 28
   const barY = y + (ROW_HEIGHT - barH) / 2

@@ -29,6 +29,7 @@ function toSubtask(
     end_date: row.end_date,
     progress: row.progress,
     order_index: row.order_index,
+    color: row.color,
     created_at: row.created_at,
     resource_ids: resourceIds,
     depends_on: dependsOn,
@@ -241,16 +242,6 @@ export function useProject() {
     async (taskId: string, collapsed: boolean) => {
       if (!supabase || !selectedProjectId) return
       const { error: e } = await supabase.from('tasks').update({ collapsed }).eq('id', taskId)
-      if (e) setError(e.message)
-      else await loadTasksForProject(selectedProjectId)
-    },
-    [selectedProjectId, loadTasksForProject],
-  )
-
-  const updateTaskColor = useCallback(
-    async (taskId: string, color: string) => {
-      if (!supabase || !selectedProjectId) return
-      const { error: e } = await supabase.from('tasks').update({ color }).eq('id', taskId)
       if (e) setError(e.message)
       else await loadTasksForProject(selectedProjectId)
     },
@@ -470,7 +461,6 @@ export function useProject() {
     updateProjectName,
     createTask,
     toggleTaskCollapsed,
-    updateTaskColor,
     updateTaskName,
     createSubtask,
     updateSubtask,

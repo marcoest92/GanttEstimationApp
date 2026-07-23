@@ -44,6 +44,7 @@ export type Subtask = {
   end_date: string
   progress: number
   order_index: number
+  color: string | null
   created_at: string
   resource_ids: string[]
   depends_on: string[]

@@ -28,6 +28,7 @@ create table if not exists subtasks (
   end_date date not null,
   progress integer default 0 check (progress >= 0 and progress <= 100),
   order_index integer default 0,
+  color text,
   created_at timestamptz default now()
 );
 
